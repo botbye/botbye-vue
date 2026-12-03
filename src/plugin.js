@@ -1,5 +1,5 @@
-import { initChallenges } from '@botbye/client';
-import { WITH_INTERNAL_OPTIONS } from "./constants";
+import { initChallenges } from "@botbye/client";
+import { WITH_INTERNAL_OPTIONS } from "./constants.js";
 export const BotByeVuePlugin = {
     install(app, options) {
         initChallenges({
@@ -8,7 +8,7 @@ export const BotByeVuePlugin = {
             withoutSessions: options.withoutSessions,
             withoutReload: options.withoutReload,
             withoutRemoteStorage: options.withoutRemoteStorage,
-            ...WITH_INTERNAL_OPTIONS
+            ...WITH_INTERNAL_OPTIONS,
         });
     },
 };

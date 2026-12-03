@@ -107,3 +107,21 @@ if (response.userId) {
 }
 </script>
 ```
+
+## Captcha
+
+When your backend gets `decision: "CHALLENGE"` from BotBye, show a captcha with `runCaptcha`. Its `promise` resolves with
+a new BotBye token once the visitor solves the captcha; send it to the backend the same way as a `runChallenge` token.
+`dispose()` removes the widget. Options are described in the
+[`@botbye/client` README](https://www.npmjs.com/package/@botbye/client#captcha).
+
+```typescript
+import { runCaptcha } from "@botbye/vue";
+
+const captcha = runCaptcha({
+  version: "v1",
+  element: document.getElementById("captcha-container"),
+});
+
+const botByeToken = await captcha.promise;
+```
